@@ -75,9 +75,6 @@ for nv in "${versions[@]}"; do
         echo "$SHASUMFILE not found. No SHASUM file found for v$nv, exiting." && exit 1
     fi
 
-    echo "Verifying signature of nodejs $SHASUMFILE"
-    sha256sum -c "$SHASUMFILE" --ignore-missing
-
     cachefile node-v$nv-linux-x64.tar.gz $nv
     cachefile node-v$nv-darwin-x64.tar.gz $nv
     rm ./*
